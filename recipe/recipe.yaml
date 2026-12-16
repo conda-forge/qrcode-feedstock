@@ -1,0 +1,54 @@
+schema_version: 1
+
+context:
+  version: "8.3"
+
+package:
+  name: qrcode
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/q/qrcode/qrcode-${{ version }}.tar.gz
+  sha256: 9af5188109df722bd6b629bc66753d863f4c14023f4bf6086720b4e0d0a15155
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+  python:
+    entry_points:
+      - qr = qrcode.console_scripts:main
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - poetry-core
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - colorama
+  run_constraints:
+    - pillow >=9.1.0
+
+tests:
+  - python:
+      imports:
+        - qrcode
+        - qrcode.image
+      pip_check: true
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+    script:
+      - qr --help
+
+about:
+  summary: QR Code image generator
+  license: BSD-3-Clause
+  license_file: LICENSE
+  homepage: https://github.com/lincolnloop/python-qrcode
+  documentation: https://github.com/lincolnloop/python-qrcode
+
+extra:
+  recipe-maintainers:
+    - ocefpaf
