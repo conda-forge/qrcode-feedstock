@@ -1,14 +1,14 @@
 {% set python_min = "3.9.0" %}
 {% set name = "qrcode" %}
-{% set version = "8.2" %}
+{% set version = "8.3" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/qrcode-{{ version }}.tar.gz
-  sha256: 35c3f2a4172b33136ab9f6b3ef1c00260dd2f66f858f24d88418a015f446506c
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/qrcode-{{ version }}.tar.gz
+  sha256: 9af5188109df722bd6b629bc66753d863f4c14023f4bf6086720b4e0d0a15155
 
 build:
   entry_points:
