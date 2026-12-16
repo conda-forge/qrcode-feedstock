@@ -9,6 +9,8 @@ Package license: BSD-3-Clause
 
 Summary: QR Code image generator
 
+Documentation: https://github.com/lincolnloop/python-qrcode
+
 Current build status
 ====================
 
